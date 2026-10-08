@@ -13,6 +13,14 @@ dependencyResolutionManagement {
         google()
         mavenCentral()
         maven { url = uri("https://storage.googleapis.com/download.flutter.io") }
+        // Tradeable wrapper releases (GitHub Packages, needs gpr.user/gpr.key token)
+        maven {
+            url = uri("https://maven.pkg.github.com/Tradeable/tradeable_android_wrapper")
+            credentials {
+                username = providers.gradleProperty("gpr.user").getOrElse("")
+                password = providers.gradleProperty("gpr.key").getOrElse("")
+            }
+        }
         // Local AAR repository
         flatDir {
             dirs("libs")

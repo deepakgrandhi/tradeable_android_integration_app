@@ -6,12 +6,12 @@ plugins {
 
 android {
     namespace = "com.example.tradeabledemo"
-    compileSdk = 34
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.tradeabledemo"
         minSdk = 26
-        targetSdk = 34
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -33,23 +33,26 @@ android {
         targetCompatibility = JavaVersion.VERSION_17
     }
     
-    kotlinOptions {
-        jvmTarget = "17"
+    kotlin {
+        compilerOptions {
+            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+        }
     }
-    
+
     buildFeatures {
         compose = true
         buildConfig = true
     }
     
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.5.8"
-    }
+    // Compose compiler is managed by org.jetbrains.kotlin.plugin.compose.
 }
 
 dependencies {
     // Tradeable SDK AAR
-    // Option 1: From libs folder (for local development)
+    // Option 1: From GitHub Packages (versioned releases, needs token)
+    // implementation("com.tradeable:android-wrapper:1.0.1")
+
+    // Option 2: From libs folder (LOCAL fixed AAR — TEMP verify, revert after)
     implementation(files("libs/tradeable-android-wrapper.aar"))
     
     // Option 2: From flatDir repository (uncomment if using flatDir in settings.gradle.kts)
@@ -78,6 +81,9 @@ dependencies {
     
     // Testing
     testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test:core:1.6.1")
+    androidTestImplementation("androidx.test:runner:1.6.2")
+    androidTestImplementation("androidx.test:rules:1.6.1")
     androidTestImplementation("androidx.test.ext:junit:1.1.5")
     androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
     androidTestImplementation(platform("androidx.compose:compose-bom:2024.02.00"))
